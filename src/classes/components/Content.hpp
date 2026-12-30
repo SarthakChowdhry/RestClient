@@ -1,5 +1,5 @@
 #include "../types/context.hpp"
-#include "./Form.hpp"
+#include "./Form.cpp"
 #include "./tabbed.hpp"
 #include <gtkmm/box.h>
 #include <gtkmm/enums.h>

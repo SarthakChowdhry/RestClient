@@ -6,14 +6,14 @@
 #include <pango/pango-font.h>
 #include <string>
 
-struct HttpResponse {
+typedef struct HttpResponse {
   bool success;
   std::optional<int> status_code;
   std::optional<std::string> message;
   std::optional<std::string> data;
   std::optional<std::string> content_type;
   cpr::Header header;
-};
+} HttpResponse;
 
 class HttpClient {
 public:
