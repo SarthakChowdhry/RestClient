@@ -1,0 +1,94 @@
+list {
+  background: transparent;
+}
+
+list row {
+  background: transparent;
+  color: #a1a1aa;
+  padding: 6px 8px;
+  border-radius: 5px;
+  margin: 2px 0;
+}
+
+list row:hover {
+  background-color: #27272a;
+  color: #fafafa;
+}
+
+list row:selected {
+  background-color: #3f3f46;
+  color: #ffffff;
+}
+
+/* Labels */
+label {
+  color: inherit;
+}
+
+.expander_class {
+  font-weight: 400;
+  font-size: 16px;
+  min-height: 30px;
+}
+
+.method_label {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.GET {
+  color: #61affe;
+}
+
+.POST {
+  color: #49cc90;
+}
+
+.PUT {
+  color: #fca130;
+}
+
+.PATCH {
+  color: #50e3c2;
+}
+
+.DELETE {
+  color: #f93e3e;
+}
+
+.requests:first-child {
+  font-weight: 900;
+  font-size: 24px;
+}
+
+.sidebar {
+  margin-right: 10px;
+  padding-right: 10px;
+}
+
+.entry_row {
+  border-radius: 3px;
+}
+
+.tab_header {
+  min-height: 60px;
+  border-radius: 10px;
+  margin-top: 5px;
+  background: #191A21;
+}
+
+.tab_header:hover {
+  background: #22232C;
+}
+
+.active {
+  background: #292A35;
+}
+
+.active:hover {
+  background: #30313D;
+}
+
+.loading-overlay {
+  background-color: rgba(0, 0, 0, 0.65);
+}
