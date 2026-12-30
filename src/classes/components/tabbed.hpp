@@ -7,6 +7,7 @@
 #include <gtkmm/gestureclick.h>
 #include <gtkmm/label.h>
 #include <gtkmm/object.h>
+#include <gtkmm/scrolledwindow.h>
 
 enum class TAB { RESPONSE, HEADERS };
 
@@ -18,13 +19,13 @@ class Tabbed : public Gtk::Box {
   Gtk::Box tab_header;
   Gtk::Box tab_content;
 
-  Gtk::Label l1;
+  Gtk::Box *header_container;
   Gtk::Label label_response;
   Gtk::Label label_header;
 
   Glib::RefPtr<Gtk::GestureClick> click_header;
   Glib::RefPtr<Gtk::GestureClick> click_response;
-
+  AdwPreferencesGroup *group;
   Data &Content;
 
   TAB selected_tab = TAB::RESPONSE;
@@ -36,12 +37,32 @@ public:
         tab_response(Gtk::Orientation::VERTICAL),
         tab_content(Gtk::Orientation::VERTICAL),
         tab_header(Gtk::Orientation::VERTICAL), label_response("Response"),
-        l1("h"), label_header("Headers") {
+        label_header("Headers") {
     json = new DataViewer();
+    header_container = new Gtk::Box(Gtk::Orientation::VERTICAL);
 
+    this->group = ADW_PREFERENCES_GROUP(adw_preferences_group_new());
+    auto scrolled = Gtk::ScrolledWindow();
+    adw_preferences_group_set_title(group, "headers");
+
+    scrolled.set_child(*Gtk::manage(Glib::wrap(GTK_WIDGET(group))));
+    scrolled.set_policy(Gtk::PolicyType::AUTOMATIC, Gtk::PolicyType::AUTOMATIC);
+    scrolled.set_vexpand(true);
+
+    header_container->append(scrolled);
     json->set_data(Context.data.c_str());
     Content.update = [this]() {
       this->json->set_data(this->Content.data, this->Content.content_type);
+      for (auto i : this->Content.headers) {
+        auto row = ADW_ACTION_ROW(adw_action_row_new());
+
+        adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row),
+                                      i.first.c_str());
+        adw_action_row_set_subtitle(row, i.second.c_str());
+        gtk_widget_add_css_class(GTK_WIDGET(row), "property");
+
+        adw_preferences_group_add(this->group, GTK_WIDGET(row));
+      }
     };
 
     Content.set_loading = [this](bool state) {
@@ -93,11 +114,11 @@ public:
 
   void select_tab() {
     if (selected_tab == TAB::RESPONSE) {
-      tab_content.remove(l1);
+      tab_content.remove(*header_container);
       tab_content.append(*json);
     } else {
       tab_content.remove(*json);
-      tab_content.append(l1);
+      tab_content.append(*header_container);
     }
   }
 };

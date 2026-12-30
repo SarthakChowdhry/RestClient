@@ -99,13 +99,8 @@ private:
 
     gtk_widget_set_halign(loading_box, GTK_ALIGN_FILL);
     gtk_widget_set_valign(loading_box, GTK_ALIGN_FILL);
-
-    // Prevent interaction with the underlying editor.
     gtk_widget_set_can_target(loading_box, TRUE);
-
-    // Centered spinner.
     GtkWidget *spinner_container = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-
     gtk_widget_set_halign(spinner_container, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(spinner_container, GTK_ALIGN_CENTER);
     gtk_widget_set_hexpand(spinner_container, TRUE);
@@ -118,7 +113,6 @@ private:
     gtk_box_append(GTK_BOX(spinner_container), spinner);
     gtk_box_append(GTK_BOX(loading_box), spinner_container);
 
-    // Subtle background behind the loading indicator.
     gtk_widget_add_css_class(loading_box, "loading-overlay");
 
     overlay.add_overlay(*Gtk::manage(Glib::wrap(loading_box)));
@@ -132,9 +126,7 @@ public:
   DataViewer() : Gtk::Box(Gtk::Orientation::VERTICAL) {
 
     buffer = gtk_source_buffer_new(nullptr);
-
     source_view = GTK_SOURCE_VIEW(gtk_source_view_new_with_buffer(buffer));
-
     language_manager = gtk_source_language_manager_get_default();
 
     gtk_text_view_set_editable(GTK_TEXT_VIEW(source_view), FALSE);
@@ -160,20 +152,12 @@ public:
       gtk_source_buffer_set_style_scheme(buffer, scheme);
 
     set_language("application/json");
-
-    // Scrolled editor.
     scroller.set_child(*Gtk::manage(Glib::wrap(GTK_WIDGET(source_view))));
-
     scroller.set_policy(Gtk::PolicyType::AUTOMATIC, Gtk::PolicyType::AUTOMATIC);
-
     scroller.set_expand(true);
-
-    // Overlay.
     overlay.set_child(scroller);
     overlay.set_expand(true);
-
     setup_loading_overlay();
-
     append(overlay);
   }
 

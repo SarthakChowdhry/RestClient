@@ -11,7 +11,6 @@
 #include <gtkmm/label.h>
 #include <gtkmm/object.h>
 #include <gtkmm/widget.h>
-#include <iostream>
 #include <string>
 
 class Form : public Gtk::Box {
@@ -39,6 +38,7 @@ public:
       auto res = HttpClient::get(text);
       if (res.data.has_value() && context.update.has_value()) {
         context.data = *res.data;
+        context.headers = res.header;
         res.content_type.has_value()
             ? context.content_type = *res.content_type
             : context.content_type = "application/json";
